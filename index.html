@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>صائد الكنوز - المصمم محمد سامح</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma; }
+body { overflow: hidden; background: #0b111e; color: #fff; user-select: none; }
+canvas { display: block; }
+#hud { position: fixed; top: 8px; right: 8px; left: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; z-index: 10; pointer-events: none; }
+.p { background: rgba(12,18,34,.92); border: 1px solid #ffd700; border-radius: 10px; padding: 5px 8px; pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12px; }
+input { background: #222; border: 1px solid #ffd700; color: #fff; padding: 2px 5px; border-radius: 4px; width: 70px; font-weight: bold; }
+button { background: #ffb703; border: none; font-weight: bold; padding: 4px 7px; border-radius: 5px; cursor: pointer; font-size: 11px; color: #000; }
+button.on { background: #2b9348; color: #fff; }
+button.red { background: #d90429; color: #fff; }
+button.blue { background: #0096c7; color: #fff; }
+#wdr { background: #00f5d4; color: #000; padding: 5px 9px; }
+#lb { position: fixed; top: 90px; left: 8px; width: 155px; background: rgba(10,16,30,.9); border: 1px solid #ffd700; border-radius: 10px; padding: 6px; font-size: 11px; pointer-events: none; }
+#lb h4 { color: #ffd700; text-align: center; margin-bottom: 3px; border-bottom: 1px solid #444; padding-bottom: 2px; }
+.r { display: flex; justify-content: space-between; padding: 1.5px 3px; }
+.me { background: rgba(0,245,212,.22); color: #00f5d4; font-weight: bold; }
+#ctl { position: fixed; bottom: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 10; }
+.dp { display: grid; grid-template-columns: repeat(3,44px); gap: 4px; pointer-events: auto; }
+.bc { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,215,0,.25); border: 2px solid #ffd700; color: #fff; font-size: 15px; }
+#md, #pm { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.82); z-index: 30; align-items: center; justify-content: center; }
+#mb, #pb { background: #121b2e; border: 2px solid #ffd700; border-radius: 14px; padding: 16px; width: 270px; text-align: center; }
+#pb button { width: 100%; padding: 8px; margin-top: 7px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <div class="p">
+    <span>الاسم:</span><input id="nm" value="البطل"><span>|</span>
+    <span>ليفل:<b id="lv" style="color:#00f5d4">1/100</b></span><span>|</span>
+    <span>الرصيد:<b id="mn" style="color:#ffd700">$0</b></span><span>|</span>
+    <span>المسحوب:<b id="bnk" style="color:#00ff88">$0</b></span>
+    <button id="wdr">💰 اسحب أموالك الآن</button>
+    <button id="mbtn" class="blue">⚙️ القائمة</button>
+  </div>
+  <div class="p">
+    <button id="us">سرعة($100)</button><button id="um">مغناطيس($150)</button><button id="b2x">ذهب 2x($300)</button>
+    <button id="rad">رادار($250)</button><button id="shd" class="blue">درع($350)</button><button id="gun" class="red">مدفع($450)</button>
+    <button id="jet" class="blue">نفاثات($500)</button><button id="car" class="red">عربة($400)</button><button id="trk">شاحنة ذهبية($900)</button>
+  </div>
+</div>
+<div id="lb"><h4>🏆 المتصدرون</h4><div id="ls"></div></div>
+<div id="ctl">
+  <div class="dp">
+    <div></div><button class="bc" data-k="KeyW">▲</button><div></div>
+    <button class="bc" data-k="KeyA">◀</button><button class="bc" data-k="KeyS">▼</button><button class="bc" data-k="KeyD">▶</button>
+  </div>
+  <button class="bc" id="jb" style="width:58px;height:58px;pointer-events:auto;font-size:12px">نفاث</button>
+</div>
+<div id="md"><div id="mb"><h3 style="color:#ffd700;margin-bottom:6px">🏦 خزنة الأرباح</h3><p id="mt" style="font-size:13px;margin-bottom:10px"></p><button id="cls" style="width:100%;padding:6px">تم</button></div></div>
+<div id="pm">
+  <div id="pb">
+    <h3 style="color:#ffd700;margin-bottom:4px">⚙️ قائمة التحكم</h3>
+    <p style="color:#00f5d4;font-size:12px;margin-bottom:10px;border-bottom:1px solid #333;padding-bottom:6px">المصمم: محمد سامح</p>
+    <button id="pau" class="blue">⏸️ إيقاف التشغيل</button>
+    <button id="mut">🔊 الصوت: يعمل</button>
+    <button id="rty" class="red">🔄 إعادة المحاولة</button>
+    <button id="ext" style="background:#444;color:#fff">🚪 الخروج من اللعبة</button>
+    <button id="pcls" class="on">▶️ العودة للعب</button>
+  </div>
+</div>
+<canvas id="c"></canvas>
+<script src="game.js"></script>
+</body>
+</html>
